@@ -71,11 +71,11 @@ class Information:
     def object_type(self):
         if self.identifier.get("found") == 1:
             object_type = self.identifier['object_type'][0]
-            if object_type == 'Comet' or object_type == 'Comet (Fragment)':
+            if object_type == 'Comet' or object_type == 'Comet (Fragment)' or object_type == "Comet (Forced Orbit)":
                 return 'Cometa'
             elif object_type == 'Interstellar':
                 return 'Objeto Interestelar'
-            elif object_type=='Minor Planet' or object_type=='Minor Planet (Binary)':
+            elif object_type=='Minor Planet' or object_type=='Minor Planet (Binary)' or object_type=='Dual Status (Minor Planet and Comet)':
                 return 'Asteroide'
             elif object_type=='Natural Satellite (of planet)':
                 return 'Satelite Natural'
