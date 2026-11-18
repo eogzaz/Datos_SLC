@@ -257,13 +257,13 @@ if object_exists:
 
                         col14,col15 = st.columns(2)
                         with col14:
-                            pendiente = float(st.text_input('Pendiente',value=round(pendiente_inicial,3)))
+                            pendiente_inicial = float(st.text_input('Pendiente',value=round(pendiente_inicial,3)))
                         with col15:
-                            intercepto = float(st.text_input('Intercepto',value=round(intercepto_inicial,2)))
+                            intercepto_inicial = float(st.text_input('Intercepto',value=round(intercepto_inicial,2)))
 
                         #Corrección por fase
                         on_corrfase = st.toggle("**Correción por fase**",value=False)
-                        df['Magn_Corr_Fase'] = df['Magn_redu']-pendiente*df['Fase']
+                        df['Magn_Corr_Fase'] = df['Magn_redu']-pendiente_inicial*df['Fase']
 
                         #Clasificacion por periodos
                         on_colores = st.toggle("**Colores periodos orbitales**",value=False)
