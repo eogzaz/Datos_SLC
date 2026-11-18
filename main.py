@@ -319,10 +319,10 @@ if object_exists:
                 with col12:
                     st.subheader("Curva de Fase")
                     limites_ejes = np.array([float(xmin),float(xmax),float(ymin),float(ymax)])
-                    params_recta = [pendiente,intercepto]
+                    params_recta = [pendiente_inicial,intercepto_inicial]
                                 
                     if on_recta:
-                        intercepto1 = intercepto
+                        intercepto1 = intercepto_inicial    
                         if on_colores:
                             st.pyplot(grafica_fase_colores(clasificacion, title=selected_object+" ",familia=family,recta_pendiente=True, pendiente_param = params_recta, limites=limites_ejes))
                             #st.pyplot(grafica_envolvente(fase_interval_p10, mean_magn_redu_p10, pendiente_inicial, intercepto_inicial, title=selected_object+" ",familia=family, limites=limites_ejes))
