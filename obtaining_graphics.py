@@ -95,7 +95,7 @@ def grafica_fase_con_envolvente(df, fase_interval_p10, mean_magn_redu_p10, slope
 
     x = np.linspace(xmin, xmax, 100)
     y = intercept + slope * x
-    ax.plot(x, y, 'r-', linewidth=3, label=f'm(1,1,0) = {round(intercept,2)} + {slope:.2}α')
+    ax.plot(x, y, 'r-', linewidth=3, label=f'm(1,1,0) = {round(intercept,3)} + {slope:.3}α')
     ax.legend()
 
     if not familia==None:
