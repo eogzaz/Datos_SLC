@@ -231,6 +231,27 @@ def clasificacion_periodos(df,periodo, perihelio):
 
     return dic, limites_entre_periodos
 
+colores = [
+    'black',       # 1. Negro
+    'red',         # 2. Rojo
+    'blue',        # 3. Azul
+    'green',       # 4. Verde
+    'orange',      # 5. Anaranjado
+    'violet',      # 6. Violeta
+    'brown',       # 7. Marrón
+    'pink',        # 8. Rosado
+    'cyan',        # 9. Cian
+    'gold',        # 10. Dorado
+    'gray',        # 11. Gris
+    'magenta',     # 12. Magenta
+    'olive',       # 13. Oliva
+    'turquoise',   # 14. Turquesa
+    'darkblue',    # 15. Azul oscuro
+    'darkgreen',   # 16. Verde oscuro
+    'coral',       # 17. Coral
+    'teal'         # 18. Verde azulado
+]
+
 def grafica_fase_colores(dic, title='none', familia='none', recta_pendiente=False, pendiente_param = [],limites=np.array([0,35,17,10])):
     xmin = float(limites[0])
     xmax = float(limites[1])
@@ -239,7 +260,7 @@ def grafica_fase_colores(dic, title='none', familia='none', recta_pendiente=Fals
 
     fig, ax = plt.subplots(figsize=(6, 5))
     for i in range(len(dic)):
-        ax.plot(dic[i]['Fase'],dic[i]['Magn_redu'],'o',markersize=Tamano_punto)
+        ax.plot(dic[i]['Fase'],dic[i]['Magn_redu'],'o',color=colores[i], markersize=Tamano_punto)
     
     if recta_pendiente==True:
         x = np.linspace(0,40,100)
@@ -271,7 +292,7 @@ def SLC_colores(dic, title='none', familia='none', intercepto=1, limites=np.arra
  
     fig, ax = plt.subplots(figsize=(6, 5))
     for i in range(len(dic)):
-        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_redu'],'o',markersize=Tamano_punto)
+        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_redu'],'o',color=colores[i], markersize=Tamano_punto)
 
     if not intercepto==None:
         x=np.linspace(xmin,xmax,100)
@@ -301,7 +322,7 @@ def SLC_colores_corr(dic, title='none', familia='none', intercepto=1, limites=np
 
     fig, ax = plt.subplots(figsize=(6, 5))
     for i in range(len(dic)):
-        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_Corr_Fase'],'o',markersize=Tamano_punto)
+        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_Corr_Fase'],'o',color=colores[i], markersize=Tamano_punto)
 
     x=np.linspace(xmin,xmax,100)
     y=np.ones_like(np.linspace(xmin,xmax,100))*intercepto
