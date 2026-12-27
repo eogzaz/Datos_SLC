@@ -13,6 +13,8 @@ def fase_menor_5(data_sin_editar,desde=5):
   data['Fase'] = np.where(fase < desde, np.nan, fase)
   return data.dropna().reset_index(drop=True)
 
+Tamano_punto=3
+
 def grafica_fase(df, alpha_max,magn_max,title='none', familia='none', recta_pendiente=False, pendiente_param = [],limites=np.array([0,35,17,10])):
     xmin = float(limites[0])
     xmax = float(limites[1])
@@ -21,7 +23,7 @@ def grafica_fase(df, alpha_max,magn_max,title='none', familia='none', recta_pend
 
     fig, ax = plt.subplots(figsize=(6, 5))
 
-    ax.plot(df['Fase'], df['Magn_redu'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=2)
+    ax.plot(df['Fase'], df['Magn_redu'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=Tamano_punto)
     
     if recta_pendiente==True:
         x = np.linspace(0,40,100)
@@ -90,7 +92,7 @@ def grafica_fase_con_envolvente(df, fase_interval_p10, mean_magn_redu_p10, slope
 
     fig, ax = plt.subplots(figsize=(6, 5))
 
-    ax.plot(df['Fase'], df['Magn_redu'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=2)
+    ax.plot(df['Fase'], df['Magn_redu'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=Tamano_punto)
     ax.plot(fase_interval_p10, mean_magn_redu_p10, 'o', markerfacecolor='red', markeredgecolor='red', markersize=4)
 
     x = np.linspace(xmin, xmax, 100)
@@ -120,7 +122,7 @@ def grafica_envolvente(fase_interval_p10, mean_magn_redu_p10, slope, intercept, 
 
     fig, ax = plt.subplots(figsize=(6, 5))
 
-    ax.plot(fase_interval_p10, mean_magn_redu_p10, 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=2)
+    ax.plot(fase_interval_p10, mean_magn_redu_p10, 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=Tamano_punto)
 
     x = np.linspace(xmin, xmax, 100)
     y = intercept + slope * x
@@ -151,7 +153,7 @@ def grafica_SLC(df, title='none', familia='none', intercepto=1, limites=np.array
   fig, ax = plt.subplots(figsize=(6, 5))
 
   # Second plot (SLC)
-  ax.plot(df['t-Tq'], df['Magn_redu'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=2)
+  ax.plot(df['t-Tq'], df['Magn_redu'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=Tamano_punto)
   
   if not intercepto==None:
     x=np.linspace(xmin,xmax,100)
@@ -182,7 +184,7 @@ def grafica_SLC_corr(df, title='none', familia='none', intercepto=1, limites=np.
   fig, ax = plt.subplots(figsize=(6, 5))
 
   # Second plot (SLC)
-  ax.plot(df['t-Tq'], df['Magn_Corr_Fase'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=2)
+  ax.plot(df['t-Tq'], df['Magn_Corr_Fase'].astype(float), 'o', markerfacecolor='cyan', markeredgecolor='blue', markersize=Tamano_punto)
  
   if not intercepto==None:
     x=np.linspace(xmin,xmax,100)
@@ -237,7 +239,7 @@ def grafica_fase_colores(dic, title='none', familia='none', recta_pendiente=Fals
 
     fig, ax = plt.subplots(figsize=(6, 5))
     for i in range(len(dic)):
-        ax.plot(dic[i]['Fase'],dic[i]['Magn_redu'],'o',markersize=2)
+        ax.plot(dic[i]['Fase'],dic[i]['Magn_redu'],'o',markersize=Tamano_punto)
     
     if recta_pendiente==True:
         x = np.linspace(0,40,100)
@@ -269,7 +271,7 @@ def SLC_colores(dic, title='none', familia='none', intercepto=1, limites=np.arra
  
     fig, ax = plt.subplots(figsize=(6, 5))
     for i in range(len(dic)):
-        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_redu'],'o',markersize=2)
+        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_redu'],'o',markersize=Tamano_punto)
 
     if not intercepto==None:
         x=np.linspace(xmin,xmax,100)
@@ -299,7 +301,7 @@ def SLC_colores_corr(dic, title='none', familia='none', intercepto=1, limites=np
 
     fig, ax = plt.subplots(figsize=(6, 5))
     for i in range(len(dic)):
-        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_Corr_Fase'],'o',markersize=2)
+        ax.plot(dic[i]['t-Tq'],dic[i]['Magn_Corr_Fase'],'o',markersize=Tamano_punto)
 
     x=np.linspace(xmin,xmax,100)
     y=np.ones_like(np.linspace(xmin,xmax,100))*intercepto
