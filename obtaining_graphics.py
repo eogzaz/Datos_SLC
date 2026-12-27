@@ -13,7 +13,7 @@ def fase_menor_5(data_sin_editar,desde=5):
   data['Fase'] = np.where(fase < desde, np.nan, fase)
   return data.dropna().reset_index(drop=True)
 
-Tamano_punto=3
+Tamano_punto=4
 
 def grafica_fase(df, alpha_max,magn_max,title='none', familia='none', recta_pendiente=False, pendiente_param = [],limites=np.array([0,35,17,10])):
     xmin = float(limites[0])
