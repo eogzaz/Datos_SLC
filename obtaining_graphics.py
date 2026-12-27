@@ -234,7 +234,7 @@ def clasificacion_periodos(df,periodo, perihelio):
 colores = [
     'orange',
     'black',       # 1. Negro
-    'red',         # 2. Rojo
+    'darkmagenta',         # 2. Rojo
     'blue',        # 3. Azul
     'green',       # 4. Verde  
     'violet',      # 6. Violeta
