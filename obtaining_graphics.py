@@ -232,11 +232,11 @@ def clasificacion_periodos(df,periodo, perihelio):
     return dic, limites_entre_periodos
 
 colores = [
+    'orange',
     'black',       # 1. Negro
     'red',         # 2. Rojo
     'blue',        # 3. Azul
-    'green',       # 4. Verde
-    'orange',      # 5. Anaranjado
+    'green',       # 4. Verde  
     'violet',      # 6. Violeta
     'brown',       # 7. Marrón
     'pink',        # 8. Rosado
